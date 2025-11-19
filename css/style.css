@@ -1,0 +1,404 @@
+:root {
+  --primary-blue: #005a9c;
+  --accent-green: #84c62f;
+  --accent-orange: #f5a623;
+  --text-dark: #333333;
+  --text-light: #f8f9fa;
+  --bg-light: #f4f8fa;
+  --bg-white: #ffffff;
+  --border-color: #dee2e6;
+  --logo-gradient: linear-gradient(
+    90deg,
+    var(--accent-green),
+    var(--primary-blue)
+  );
+
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Lato", sans-serif;
+}
+
+/* public style */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* header */
+/* Ganti 'header' dengan nama class atau ID yang benar jika berbeda */
+header,
+.header-wrapper,
+#main-header {
+  background-color: #000000; /* Warna hitam solid */
+  color: #ffffff; /* Ubah warna teks di dalam header menjadi putih agar terbaca */
+  padding: 10px 0; /* Mungkin perlu penyesuaian padding */
+}
+
+/* Pastikan semua teks di dalam header berubah warna menjadi putih */
+header h1,
+header p,
+header a {
+  color: #ffffff;
+}
+
+/* 1. Targetkan elemen pembungkus (kontainer) */
+header {
+  /* Aktifkan Flexbox untuk menyusun item secara horizontal */
+  display: flex;
+
+  /* Sejajarkan item secara vertikal di tengah */
+  align-items: center;
+
+  /* Beri jarak antar elemen (jika diperlukan) */
+  gap: 425px; /* Jarak antara logo dan teks */
+
+  /* Pertahankan warna latar belakang hitam yang sudah Anda buat */
+  background-color: #000000;
+  padding: 15px 30px; /* Sesuaikan padding */
+}
+
+/* 2. Sesuaikan tampilan teks */
+.header-title {
+  /* Pastikan warna teks putih agar terlihat di latar belakang hitam */
+  color: #ffffff;
+
+  /* Hapus margin default jika mengganggu penyejajaran */
+  margin: 0;
+
+  /* Sesuaikan ukuran font */
+  font-size: 3em;
+
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+}
+
+/* Opsional: Sesuaikan area logo jika perlu */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+}
+
+.navbar-logo {
+  height: 120px;
+  margin-right: 10px;
+  margin-top: 5px;
+}
+
+/* style.css */
+
+main {
+  flex: 1;
+  justify-content: center;
+  padding: 20px 15px;
+  display: flex;
+}
+
+.container {
+  /* NAIKKAN BATAS LEBAR MAKSIMUM */
+  max-width: 1200px;
+  width: 100%;
+}
+
+.top-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-white);
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-color);
+}
+
+#lokasi {
+  font-family: var(--font-heading);
+  font-size: 2em;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: var(--text-dark);
+}
+
+.clock-display #live-clock {
+  font-family: var(--font-heading);
+  font-size: 2.5em;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* sorotan untuk sholat berikutnya */
+.bodyprayer-time {
+  background-color: #f7f9fb; /* Warna latar belakang umum */
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.prayer-time-app {
+  width: 100%;
+  max-width: 1200px; /* Lebar maksimum untuk desktop */
+  margin: 20px auto;
+  padding: 20px;
+}
+
+/* --- Bagian Atas: Waktu Sholat Berikutnya --- */
+.next-prayer {
+  background: linear-gradient(
+    to right,
+    #0000007f,
+    #0000007f
+  ); /* Gradien Warna */
+  color: white;
+  text-align: center;
+  padding: 20px 10px;
+  border-radius: 10px;
+  overflow: hidden; /* Penting untuk warna gradien */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.next-prayer-info {
+  font-size: 1em;
+  font-weight: 300;
+  opacity: 0.8;
+}
+
+.next-prayer-time {
+  font-size: 1.8em;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+/* --- Bagian Tengah: Daftar Waktu Sholat --- */
+.prayer-list {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.prayer-item {
+  flex: 1; /* Membuat semua item memiliki lebar yang sama */
+  text-align: center;
+  padding: 50px 5px;
+  border-radius: 10px;
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eee; /* Garis tipis */
+  transition: transform 0.2s;
+}
+
+.prayer-item:hover {
+  transform: translateY(-2px);
+}
+
+.prayer-name {
+  font-size: 0.9em;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.prayer-time {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #16699d; /* Warna biru untuk waktu */
+}
+
+/* Style Khusus untuk Waktu Sholat yang Sedang Berlangsung (Dzuhur) */
+.current-prayer {
+  background-color: #1b1b1bae; /* Warna Hijau Cerah */
+  box-shadow: 0 4px 8px rgba(50, 51, 49, 0.588); /* Bayangan hijau */
+  transform: scale(1.05); /* Sedikit membesar */
+}
+
+.current-prayer .prayer-name {
+  color: white; /* Nama sholat berwarna putih */
+}
+
+.current-prayer .prayer-time {
+  color: white; /* Waktu sholat berwarna putih */
+  font-size: 1.4em; /* Ukuran waktu lebih besar */
+}
+
+/* --- Bagian Bawah: Pencarian Lokasi --- */
+.location-search {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  margin-top: 30px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.city-input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1em;
+  max-width: 200px;
+}
+
+.search-btn,
+.location-btn {
+  padding: 10px 15px;
+  margin-left: 10px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.search-btn {
+  background-color: #16699d; /* Biru Tua */
+}
+
+.search-btn:hover {
+  background-color: #10557e;
+}
+
+.location-btn {
+  background-color: #8cc63f; /* Hijau */
+}
+
+.location-btn:hover {
+  background-color: #7ab332;
+}
+
+/* Adaptasi untuk Layar Kecil (Responsif) */
+@media (max-width: 600px) {
+  .prayer-list {
+    flex-wrap: wrap; /* Membungkus item ke baris baru */
+  }
+
+  .prayer-item {
+    width: 45%; /* Dua item per baris */
+    margin-bottom: 10px;
+  }
+
+  .location-search {
+    flex-direction: column; /* Mengubah tata letak tombol menjadi vertikal */
+  }
+
+  .city-input {
+    width: 100%;
+    margin-bottom: 10px;
+    max-width: none;
+  }
+
+  .search-btn,
+  .location-btn {
+    width: 100%;
+    margin-left: 0;
+    margin-bottom: 10px;
+  }
+}
+
+body {
+  /* 1. Gabungkan lapisan biru transparan (overlay) dengan foto */
+  background-image: 
+        /* Lapisan 1: Biru transparan. rgba(R, G, B, Alpha/Opacity) */ linear-gradient(
+      rgba(0, 0, 0, 0.816),
+      rgba(0, 0, 0, 0.4)
+    ),
+    /* Lapisan 2: Foto latar belakang Anda */
+      url("https://binaqurani.sch.id/wp-content/uploads/2024/08/Masjid-Bina-Qurani-Islamic-Boarding-School.jpg");
+
+  /* 2. Properti sisa untuk penyesuaian foto */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center center;
+}
+
+/* Biarkan elemen konten (kotak waktu sholat) tetap mudah dibaca */
+.container-utama {
+  /* Tambahkan sedikit latar belakang putih agar teks di dalamnya jelas */
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Opsional: Membuat konten lebih mudah dibaca dengan menambahkan transparansi/bayangan */
+.container-utama {
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.8
+  ); /* Warna putih dengan transparansi 80% */
+  padding: 20px;
+  border-radius: 10px;
+}
+/* Pastikan BODY diatur untuk "sticky footer" */
+body {
+  /* ... (kode body sebelumnya) ... */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Penting agar footer selalu di bawah */
+}
+
+/* Styling Khusus Footer */
+.dark-theme-footer {
+  /* Atur agar footer berada di bawah */
+  width: 100%;
+  background-color: #0d0d0d63; /* Warna latar belakang sangat gelap, hampir hitam */
+  color: #aaaaaa; /* Warna teks abu-abu muda */
+  padding: 10px 0;
+
+  /* Memastikan footer menempel di bagian bawah */
+  margin-top: auto;
+
+  box-sizing: border-box;
+  overflow: hidden; /* Penting untuk efek move text */
+  text-align: center; /* Memusatkan teks di dalamnya jika ada */
+}
+
+/* Penyesuaian Style Teks Bergerak di Footer */
+.footer-text-style {
+  font-size: 0.9em; /* Ukuran teks lebih kecil khas footer */
+  /* Menggunakan animasi yang sudah didefinisikan, sesuaikan kecepatan jika perlu */
+  animation: scroll-left 30s linear infinite;
+}
+
+/* -- Kode ANIMASI (Pastikan ini sudah ada di CSS Anda) -- */
+
+.moving-text-wrapper {
+  white-space: nowrap;
+  overflow: hidden;
+}
+.moving-text {
+  display: inline-block;
+  padding-left: 100%;
+  margin: 0;
+}
+.moving-text .spacer {
+  display: inline-block;
+  width: 50px;
+}
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
